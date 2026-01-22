@@ -1,3 +1,5 @@
+import { isArray } from '@se-oss/is';
+
 import type { PathLike } from '@/typings';
 import { parsePath } from '@/utils/path';
 
@@ -106,7 +108,7 @@ export function set<T, V>(obj: T, path: PathLike, value: V, options?: SetOptions
   } else {
     // Immutable update
     // Create a shallow clone of the root object/array
-    const newRoot = Array.isArray(obj) ? [...(obj as any[])] : { ...(obj as object) };
+    const newRoot = isArray(obj) ? [...(obj as any[])] : { ...(obj as object) };
     let current: Record<PropertyKey, any> = newRoot;
     let currentOriginal: Record<PropertyKey, any> = obj as Record<PropertyKey, any>;
 
@@ -130,9 +132,7 @@ export function set<T, V>(obj: T, path: PathLike, value: V, options?: SetOptions
           }
         } else {
           // Path segment exists and is an object in original, so clone it
-          current[part] = Array.isArray(originalSegment)
-            ? [...originalSegment]
-            : { ...originalSegment };
+          current[part] = isArray(originalSegment) ? [...originalSegment] : { ...originalSegment };
         }
         current = current[part];
         currentOriginal = originalSegment; // Move original reference forward

@@ -1,3 +1,4 @@
+import { isNumber } from '@se-oss/is';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import { omitBy } from './omitBy';
@@ -14,7 +15,7 @@ describe('omitBy', () => {
   };
 
   it('should omit properties based on a predicate function', () => {
-    const result = omitBy(testObject, (value) => typeof value === 'number' && value % 2 === 0);
+    const result = omitBy(testObject, (value) => isNumber(value) && value % 2 === 0);
     expect(result).toEqual({
       a: 1,
       c: 3,
@@ -129,9 +130,7 @@ describe('omitBy', () => {
   // Type tests
   it('should have correct return type for a simple object', () => {
     const obj = { a: 1, b: 'hello' };
-    expectTypeOf(omitBy(obj, (value) => typeof value === 'number')).toEqualTypeOf<
-      Partial<typeof obj>
-    >();
+    expectTypeOf(omitBy(obj, (value) => isNumber(value))).toEqualTypeOf<Partial<typeof obj>>();
   });
 
   it('should have correct return type for an empty object', () => {

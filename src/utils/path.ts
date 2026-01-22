@@ -1,3 +1,5 @@
+import { isArray, isNumber, isString } from '@se-oss/is';
+
 import type { PathLike } from '@/typings';
 
 /**
@@ -20,7 +22,7 @@ export interface JoinPathOptions {
  * Helper function to parse a path into an array of segments.
  */
 export function parsePath(path: PathLike): (string | number)[] {
-  return Array.isArray(path) ? path : String(path).match(/[^.[\]]+/g) || [];
+  return isArray(path) ? path : String(path).match(/[^.[\]]+/g) || [];
 }
 
 /**
@@ -47,8 +49,7 @@ export function joinPath(parts: (string | number)[], options?: JoinPathOptions):
     return '';
   }
   return parts.reduce((acc: string, part: string | number) => {
-    const isNumericPart =
-      typeof part === 'number' || (typeof part === 'string' && /^\d+$/.test(part));
+    const isNumericPart = isNumber(part) || (isString(part) && /^\d+$/.test(part));
 
     if (isNumericPart && !numericAsKey) {
       // If it's a numeric part and not treating as a key, use bracket notation

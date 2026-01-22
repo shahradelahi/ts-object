@@ -1,3 +1,5 @@
+import { isArray } from '@se-oss/is';
+
 import { isObject } from './isObject';
 
 /**
@@ -19,22 +21,19 @@ export function removeUndefined<T>(obj: T): T {
     return obj;
   }
 
-  if (Array.isArray(obj)) {
+  if (isArray(obj)) {
     return obj.filter((item) => item !== undefined).map((item) => removeUndefined(item)) as T;
   }
 
-  if (typeof obj === 'object') {
-    const newObj: { [key: string]: any } = {};
-    for (const key in obj) {
-      if (Object.prototype.hasOwnProperty.call(obj, key)) {
-        const value = obj[key] as object | undefined;
-        if (value !== undefined) {
-          newObj[key] = removeUndefined(value);
-        }
+  const newObj: { [key: string]: any } = {};
+  for (const key in obj) {
+    if (Object.prototype.hasOwnProperty.call(obj, key)) {
+      const value = obj[key] as object | undefined;
+      if (value !== undefined) {
+        newObj[key] = removeUndefined(value);
       }
     }
-    return newObj as T;
   }
 
-  return obj;
+  return newObj as T;
 }

@@ -1,4 +1,4 @@
-import { isObject } from './isObject';
+import { is } from '@se-oss/is';
 
 /**
  * Checks if `value` is a plain object. A plain object is an object created by
@@ -19,15 +19,5 @@ import { isObject } from './isObject';
  * isPlainObject(null); // false
  */
 export function isPlainObject(value: unknown): value is Record<string, any> {
-  if (!isObject(value)) {
-    return false;
-  }
-
-  const proto = Object.getPrototypeOf(value);
-  if (proto === null) {
-    return true; // Object.create(null)
-  }
-
-  // Check if the prototype is the base Object.prototype
-  return proto === Object.prototype;
+  return is.plainObject(value);
 }

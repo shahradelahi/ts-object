@@ -1,3 +1,5 @@
+import { isUndefined } from '@se-oss/is';
+
 import type { PathLike } from '@/typings';
 import { parsePath } from '@/utils/path';
 
@@ -53,5 +55,5 @@ export function has<T>(obj: T, path: PathLike): boolean {
 
   // The path exists and all intermediate properties were found as own properties.
   // Now, check if the final resolved value is not undefined.
-  return typeof current !== 'undefined';
+  return !isUndefined(current);
 }

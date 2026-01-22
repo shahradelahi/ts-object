@@ -1,3 +1,5 @@
+import { isArray } from '@se-oss/is';
+
 import { clone } from './clone';
 import { isObject } from './isObject';
 import { isPlainObject } from './isPlainObject';
@@ -93,7 +95,7 @@ export function merge<T extends object, U extends object>(
   // Special case for maxDepth 0: perform a shallow merge (clone of object, then assign source's direct properties)
   if (maxDepth === 0) {
     // Create a shallow clone of the target object
-    const result = (Array.isArray(object) ? [...(object as any[])] : { ...object }) as T & U;
+    const result = (isArray(object) ? [...(object as any[])] : { ...object }) as T & U;
 
     // Assign properties from the source object, effectively a shallow merge
     Object.assign(result, source);
@@ -122,8 +124,8 @@ export function merge<T extends object, U extends object>(
     }
 
     // Handle Arrays
-    if (Array.isArray(target) || Array.isArray(src)) {
-      if (!Array.isArray(target) || !Array.isArray(src)) {
+    if (isArray(target) || isArray(src)) {
+      if (!isArray(target) || !isArray(src)) {
         // If one is an array and the other is not, the source replaces the target.
         return clone(src);
       }
@@ -168,7 +170,7 @@ export function merge<T extends object, U extends object>(
     }
 
     // Both are plain objects (or deepMergeNonPlainObjects is true for non-plain objects)
-    const output = (Array.isArray(target) ? [] : {}) as Record<PropertyKey, any>;
+    const output = (isArray(target) ? [] : {}) as Record<PropertyKey, any>;
 
     // Store clone in cache to handle circular refs.
     cache.set(target, output);

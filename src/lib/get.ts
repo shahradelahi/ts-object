@@ -1,3 +1,5 @@
+import { isNullOrUndefined, isUndefined } from '@se-oss/is';
+
 import type { PathLike, PathValue } from '@/typings';
 import { parsePath } from '@/utils/path';
 
@@ -44,16 +46,16 @@ export function get<T, K extends PathLike, D = undefined>(
   for (let i = 0; i < pathParts.length; i++) {
     const part = pathParts[i] as PropertyKey;
 
-    if (current === null || typeof current === 'undefined') {
+    if (isNullOrUndefined(current)) {
       return defaultValue as D;
     }
 
-    if (typeof current === 'object' && part in current) {
+    if (isObject(current) && part in current) {
       current = current[part];
     } else {
       return defaultValue as D;
     }
   }
 
-  return typeof current === 'undefined' ? (defaultValue as D) : current;
+  return isUndefined(current) ? (defaultValue as D) : current;
 }

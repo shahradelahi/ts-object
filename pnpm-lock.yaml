@@ -7,6 +7,10 @@ settings:
 importers:
 
   .:
+    dependencies:
+      '@se-oss/is':
+        specifier: ^1.0.0
+        version: 1.0.0
     devDependencies:
       '@shahrad/eslint-config':
         specifier: ^1.0.1
@@ -606,6 +610,12 @@ packages:
     resolution: {integrity: sha512-TAcgQh2sSkykPRWLrdyy2AiceMckNf5loITqXxFI5VuQjS5tSuw3WlwdN8qv8vzjLAUTvYaH/mVjSFpbkFbpTg==}
     cpu: [x64]
     os: [win32]
+
+  '@se-oss/is@1.0.0':
+    resolution: {integrity: sha512-rwDp4H6XPsnwe54T+7D9JLkeIL3anEhYMmOcvze+GKW7k5NACF2Bimu/jBMxkEKEAOQqUpGz+sdOEwnOFicX9w==}
+
+  '@se-oss/typeof@1.1.0':
+    resolution: {integrity: sha512-sETzBzEzGgw1I1F6y04dp9G4MFcSEviC7zxD1aI0xGtCtugKWjCbDA9fb4E65pz9Qb6b1mX2fWfGi9tG4fzA0A==}
 
   '@shahrad/eslint-config@1.0.1':
     resolution: {integrity: sha512-Gfjh8cdcptBjL14dWACJZ0tZy8KJdcVsOVWmyKa82v5PoLPZ4avMrT1hJyEWg0APhS1054M/udaBrlCAuHJ9XQ==}
@@ -1948,6 +1958,12 @@ snapshots:
 
   '@rollup/rollup-win32-x64-msvc@4.52.5':
     optional: true
+
+  '@se-oss/is@1.0.0':
+    dependencies:
+      '@se-oss/typeof': 1.1.0
+
+  '@se-oss/typeof@1.1.0': {}
 
   '@shahrad/eslint-config@1.0.1(jiti@2.5.1)(typescript@5.9.3)':
     dependencies:

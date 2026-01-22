@@ -1,3 +1,5 @@
+import { isArray, isNullOrUndefined } from '@se-oss/is';
+
 import { joinPath, parsePath } from '@/utils/path';
 
 import { isObject } from './isObject';
@@ -160,7 +162,7 @@ export function unflattenObject<T extends Record<string, any>>(
           const nextSegmentIsNumeric =
             !convertNumericKeysToString && /^\d+$/.test(String(nextPart));
 
-          if (current[normalizedPart] === undefined || current[normalizedPart] === null) {
+          if (isNullOrUndefined(current[normalizedPart])) {
             // If the path segment doesn't exist, create it based on the next part's type
             if (nextSegmentIsNumeric) {
               current[normalizedPart] = [];
@@ -169,10 +171,10 @@ export function unflattenObject<T extends Record<string, any>>(
             }
           } else {
             // Path segment exists, ensure its type matches what's expected for the next part
-            if (nextSegmentIsNumeric && !Array.isArray(current[normalizedPart])) {
+            if (nextSegmentIsNumeric && !isArray(current[normalizedPart])) {
               // Should be an array, but it's not (e.g., object or primitive). Overwrite.
               current[normalizedPart] = [];
-            } else if (!nextSegmentIsNumeric && Array.isArray(current[normalizedPart])) {
+            } else if (!nextSegmentIsNumeric && isArray(current[normalizedPart])) {
               // Should be an object, but it's an array. Overwrite.
               current[normalizedPart] = {};
             }

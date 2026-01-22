@@ -1,3 +1,5 @@
+import { isArray, isString } from '@se-oss/is';
+
 import type { PathLike } from '@/typings';
 import { parsePath } from '@/utils/path';
 
@@ -69,8 +71,8 @@ export function unset<T>(obj: T, path: PathLike, options?: UnsetOptions): T {
       }
 
       if (isLastPart) {
-        const index = typeof part === 'string' ? parseInt(part, 10) : (part as number);
-        if (Array.isArray(current) && !isNaN(index)) {
+        const index = isString(part) ? parseInt(part, 10) : (part as number);
+        if (isArray(current) && !isNaN(index)) {
           current.splice(index, 1);
         } else {
           delete (current as any)[part];
@@ -86,7 +88,7 @@ export function unset<T>(obj: T, path: PathLike, options?: UnsetOptions): T {
   } else {
     // Immutable operation
     // We need to clone objects along the path to ensure immutability
-    const newRoot = Array.isArray(obj) ? [...(obj as any[])] : { ...(obj as object) };
+    const newRoot = isArray(obj) ? [...(obj as any[])] : { ...(obj as object) };
     let current: Record<PropertyKey, any> = newRoot;
     let currentOriginal: Record<PropertyKey, any> = obj as Record<PropertyKey, any>;
 
@@ -103,8 +105,8 @@ export function unset<T>(obj: T, path: PathLike, options?: UnsetOptions): T {
       }
 
       if (isLastPart) {
-        const index = typeof part === 'string' ? parseInt(part, 10) : (part as number);
-        if (Array.isArray(current) && !isNaN(index)) {
+        const index = isString(part) ? parseInt(part, 10) : (part as number);
+        if (isArray(current) && !isNaN(index)) {
           current.splice(index, 1);
         } else {
           delete (current as any)[part];
@@ -113,9 +115,7 @@ export function unset<T>(obj: T, path: PathLike, options?: UnsetOptions): T {
         // Clone the next level if it's an object to maintain immutability
         const originalSegment = currentOriginal[part];
         if (isObject(originalSegment)) {
-          current[part] = Array.isArray(originalSegment)
-            ? [...originalSegment]
-            : { ...originalSegment };
+          current[part] = isArray(originalSegment) ? [...originalSegment] : { ...originalSegment };
           current = current[part];
           currentOriginal = originalSegment;
         } else {

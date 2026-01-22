@@ -40,6 +40,9 @@
     "typecheck": "tsc --noEmit"
   },
   "prettier": "@shahrad/prettier-config",
+  "dependencies": {
+    "@se-oss/is": "^1.0.0"
+  },
   "devDependencies": {
     "@shahrad/eslint-config": "^1.0.1",
     "@shahrad/prettier-config": "^1.2.2",

@@ -1,3 +1,5 @@
+import { is } from '@se-oss/is';
+
 /**
  * Checks if `value` is an object and not `null`.
  * This function returns `true` for plain objects, arrays, Dates, RegExps, and class instances,
@@ -19,5 +21,5 @@
  * isObject(() => {}); // false
  */
 export function isObject(value: unknown): value is object {
-  return typeof value === 'object' && value !== null;
+  return is.object(value) && !is.function(value);
 }

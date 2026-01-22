@@ -1,3 +1,4 @@
+import { isNumber } from '@se-oss/is';
 import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import { pickBy } from './pickBy';
@@ -14,7 +15,7 @@ describe('pickBy', () => {
   };
 
   it('should pick properties based on a predicate function', () => {
-    const result = pickBy(testObject, (value) => typeof value === 'number' && value % 2 === 0);
+    const result = pickBy(testObject, (value) => isNumber(value) && value % 2 === 0);
     expect(result).toEqual({
       b: 2,
       d: undefined,
@@ -114,9 +115,7 @@ describe('pickBy', () => {
   // Type tests
   it('should have correct return type for a simple object', () => {
     const obj = { a: 1, b: 'hello' };
-    expectTypeOf(pickBy(obj, (value) => typeof value === 'number')).toEqualTypeOf<
-      Partial<typeof obj>
-    >();
+    expectTypeOf(pickBy(obj, (value) => isNumber(value))).toEqualTypeOf<Partial<typeof obj>>();
   });
 
   it('should have correct return type for an empty object', () => {
