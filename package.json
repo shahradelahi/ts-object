@@ -1,6 +1,6 @@
 {
   "name": "@se-oss/object",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "A TypeScript-first utility library for JavaScript object operations.",
   "keywords": [
     "typescript",
